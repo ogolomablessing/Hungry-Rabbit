@@ -1,0 +1,169 @@
+[gd_scene load_steps=11 format=3 uid="uid://7p2vqkt1r5"]
+
+[ext_resource type="PackedScene" uid="uid://dk0xon0k7ga23" path="res://components/enemy/enemy.tscn" id="1_flxmc"]
+[ext_resource type="Texture2D" uid="uid://bjqboxowe07lw" path="res://assets/items/crystal.png" id="2_fxko2"]
+[ext_resource type="AudioStream" uid="uid://co6tn3yxoc1xh" path="res://Audio/surprise-sound-effect-99300.mp3" id="3_fxko2"]
+
+[sub_resource type="GDScript" id="GDScript_vkwkh"]
+script/source = "extends Area2D
+
+@export var enemy_scene: PackedScene
+var activated := false
+var ready_to_trigger := false  # ensures it waits until game starts
+
+
+func _ready():
+	# Wait 1 second before allowing any trigger
+	await get_tree().create_timer(1.0).timeout
+	ready_to_trigger = true
+
+func _on_body_entered(body):
+	if activated:
+		return
+
+	if body.is_in_group(\"players\"):
+		_transform_into_enemy()
+
+func _transform_into_enemy():
+	activated = true
+
+	# 1️⃣ Play the flash first
+	if has_node(\"AnimationPlayer\") and $AnimationPlayer.has_animation(\"flash\"):
+		$AnimationPlayer.play(\"flash\")
+		await get_tree().create_timer(0.4).timeout  # wait for flash to finish
+
+	# 2️⃣ Play shake
+	if has_node(\"AnimationPlayer\") and $AnimationPlayer.has_animation(\"shake\"):
+		$AnimationPlayer.play(\"shake\")
+
+	# 3️⃣ Play sound
+	if has_node(\"TransformSound\"):
+		$TransformSound.play()
+
+	# 4️⃣ Wait, then transform into enemy
+	await get_tree().create_timer(0.4).timeout
+
+	if enemy_scene:
+		var enemy = enemy_scene.instantiate()
+		enemy.global_position = global_position
+		get_parent().add_child(enemy)
+		queue_free()
+	else:
+		print(\"⚠️ No enemy_scene assigned to FakeCoin!\")
+
+
+func _on_sparkle_particles_child_entered_tree(node: Node) -> void:
+	pass # Replace with function body.
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5w0o8"]
+radius = 46.72
+
+[sub_resource type="Animation" id="Animation_fxko2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-8, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.686275, 0.627451, 0.196078, 0.980392)]
+}
+
+[sub_resource type="Animation" id="Animation_pnje0"]
+resource_name = "flash"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(0.686275, 0.627451, 0.196078, 0.980392), Color(0.866667, 0.231373, 0.14902, 0.980392), Color(0.686275, 0.627451, 0.196078, 0.980392), Color(0.866667, 0.231373, 0.14902, 0.980392), Color(0.686275, 0.627451, 0.196078, 0.980392)]
+}
+
+[sub_resource type="Animation" id="Animation_flxmc"]
+resource_name = "shake"
+length = 0.25
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.05, 0.1, 0.15, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-8, 0), Vector2(-8, 0), Vector2(-5, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pnje0"]
+_data = {
+&"RESET": SubResource("Animation_fxko2"),
+&"flash": SubResource("Animation_pnje0"),
+&"shake": SubResource("Animation_flxmc")
+}
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fxko2"]
+lifetime_randomness = 1.0
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 300.0
+initial_velocity_max = 300.0
+gravity = Vector3(0, 0, 0)
+scale_min = 6.0
+scale_max = 6.0
+color = Color(1, 0.458824, 0.113725, 1)
+
+[node name="Coin" type="Area2D"]
+collision_layer = 2
+script = SubResource("GDScript_vkwkh")
+enemy_scene = ExtResource("1_flxmc")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+modulate = Color(0.686275, 0.627451, 0.196078, 0.980392)
+position = Vector2(-8, 0)
+texture = ExtResource("2_fxko2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_5w0o8")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_pnje0")
+}
+
+[node name="TransformSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_fxko2")
+
+[node name="SparkleParticles" type="GPUParticles2D" parent="."]
+modulate = Color(1, 0.196078, 0.121569, 1)
+emitting = false
+amount = 150
+process_material = SubResource("ParticleProcessMaterial_fxko2")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="child_entered_tree" from="SparkleParticles" to="." method="_on_sparkle_particles_child_entered_tree"]

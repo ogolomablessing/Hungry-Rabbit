@@ -1,0 +1,6 @@
+res://main.tscn
+res://components/player/spriteframes-red.tres
+res://spaces/tileset-a.tres
+res://components/flag/flag-spriteframes-green.tres
+res://components/coin/fakecoin.tscn
+res://hud.tscn

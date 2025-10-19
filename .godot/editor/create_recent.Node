@@ -1,0 +1,11 @@
+Sprite2D
+GPUParticles2D
+AudioStreamPlayer2D
+AnimationPlayer
+CollisionShape2D
+Area2D
+Node2D
+Label
+AnimatableBody2D
+AnimatableBody3D
+AudioStreamPlayer

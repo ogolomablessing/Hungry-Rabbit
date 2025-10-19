@@ -1,0 +1,633 @@
+[gd_scene load_steps=42 format=4 uid="uid://dhcpt1kt8cs0g"]
+
+[ext_resource type="PackedScene" uid="uid://8st4scqt06l8" path="res://components/player/player.tscn" id="2_7yl00"]
+[ext_resource type="PackedScene" uid="uid://jnrusvm3gric" path="res://spaces/background.tscn" id="2_tb5a2"]
+[ext_resource type="PackedScene" uid="uid://cswheshouik14" path="res://rules_goals/game_logic.tscn" id="3_xbkvd"]
+[ext_resource type="PackedScene" uid="uid://danlrmsfmsros" path="res://spaces/tilemap.tscn" id="3_yfnmv"]
+[ext_resource type="PackedScene" uid="uid://dthyncc3spfks" path="res://spaces/dangerzone.tscn" id="4_2mg6t"]
+[ext_resource type="PackedScene" uid="uid://coq6d3u6wnvs2" path="res://components/platform/platform.tscn" id="4_gd51l"]
+[ext_resource type="PackedScene" uid="uid://daf24t18h3n5e" path="res://components/coin/coin.tscn" id="5_u7hr5"]
+[ext_resource type="Texture2D" uid="uid://bjqboxowe07lw" path="res://assets/items/crystal.png" id="6_kpi5m"]
+[ext_resource type="PackedScene" uid="uid://jt80gv02u4f2" path="res://hud.tscn" id="6_mp7wy"]
+[ext_resource type="PackedScene" uid="uid://7p2vqkt1r5" path="res://components/coin/fakecoin.tscn" id="7_82xsv"]
+[ext_resource type="PackedScene" uid="uid://dk0xon0k7ga23" path="res://components/enemy/enemy.tscn" id="9_l6smt"]
+[ext_resource type="SpriteFrames" uid="uid://bo581k1esb50n" path="res://components/player/spriteframes-red.tres" id="9_qmofe"]
+[ext_resource type="PackedScene" uid="uid://beuisy5yrw0bq" path="res://components/flag/flag.tscn" id="12_dkbog"]
+[ext_resource type="Script" uid="uid://boqbxvbja884q" path="res://scripts/multiplayer_camera.gd" id="13_0d2mj"]
+[ext_resource type="AudioStream" uid="uid://b3shpaxi668e8" path="res://Audio/Newer Wave.mp3" id="14_w48qg"]
+[ext_resource type="PackedScene" uid="uid://6blosqnatw66" path="res://platform46.tscn" id="15_vivmo"]
+[ext_resource type="PackedScene" uid="uid://lros72v0hgj7" path="res://platform47.tscn" id="16_yaehf"]
+[ext_resource type="PackedScene" uid="uid://de1rk8ctjyuj6" path="res://platform48.tscn" id="17_074og"]
+[ext_resource type="PackedScene" uid="uid://cobxgog7sfhos" path="res://enemyup.tscn" id="18_074og"]
+[ext_resource type="Script" uid="uid://n5e2wk7fwaft" path="res://idiot.gd" id="19_cegan"]
+
+[sub_resource type="Animation" id="Animation_vivmo"]
+resource_name = "LeftRight"
+length = 2.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(493, -531), Vector2(1365, -531)]
+}
+
+[sub_resource type="Animation" id="Animation_2cqfq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(493, -531)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yaehf"]
+_data = {
+&"LeftRight": SubResource("Animation_vivmo"),
+&"RESET": SubResource("Animation_2cqfq")
+}
+
+[sub_resource type="Animation" id="Animation_82xsv"]
+length = 3.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(4532, -902), Vector2(4532, 642)]
+}
+
+[sub_resource type="Animation" id="Animation_cegan"]
+resource_name = "sideways"
+length = 2.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(5332, 286), Vector2(6636, 286)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_getpj"]
+_data = {
+&"RESET": SubResource("Animation_82xsv"),
+&"sideways": SubResource("Animation_cegan")
+}
+
+[sub_resource type="Animation" id="Animation_d13ii"]
+length = 3.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(8023, 874), Vector2(8023, -422)]
+}
+
+[sub_resource type="Animation" id="Animation_ryguw"]
+resource_name = "UpDown"
+length = 3.0
+loop_mode = 2
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1u8w0"]
+_data = {
+&"RESET": SubResource("Animation_d13ii"),
+&"UpDown": SubResource("Animation_ryguw")
+}
+
+[sub_resource type="Animation" id="Animation_074og"]
+resource_name = "EneUP"
+length = 2.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(3576, 401), Vector2(3576, 1025)]
+}
+
+[sub_resource type="Animation" id="Animation_getpj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(3312, 976)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ryguw"]
+_data = {
+&"EneUP": SubResource("Animation_074og"),
+&"RESET": SubResource("Animation_getpj")
+}
+
+[sub_resource type="Animation" id="Animation_1u8w0"]
+resource_name = "EneDown"
+length = 2.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.02, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(4254, 1040), Vector2(4254, 456)]
+}
+
+[sub_resource type="Animation" id="Animation_0odxb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(4014, 194)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lswn8"]
+_data = {
+&"EneDown": SubResource("Animation_1u8w0"),
+&"RESET": SubResource("Animation_0odxb")
+}
+
+[sub_resource type="Animation" id="Animation_qsp4k"]
+length = 2.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(2509, 461), Vector2(2509, 1029)]
+}
+
+[sub_resource type="Animation" id="Animation_xuqvo"]
+resource_name = "down"
+length = 2.0
+loop_mode = 1
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kq58d"]
+_data = {
+&"RESET": SubResource("Animation_qsp4k"),
+&"down": SubResource("Animation_xuqvo")
+}
+
+[sub_resource type="Animation" id="Animation_a6jrf"]
+length = 2.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(3063, 1028), Vector2(3063, 428)]
+}
+
+[sub_resource type="Animation" id="Animation_lswn8"]
+resource_name = "moveup"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2820, 436)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xuqvo"]
+_data = {
+&"RESET": SubResource("Animation_a6jrf"),
+&"moveup": SubResource("Animation_lswn8")
+}
+
+[node name="Main" type="Node2D"]
+position = Vector2(1, 0)
+
+[node name="GameLogic" parent="." instance=ExtResource("3_xbkvd")]
+win_by_collecting_coins = true
+win_by_reaching_flag = true
+
+[node name="Background" parent="." instance=ExtResource("2_tb5a2")]
+scale = Vector2(1.29, 1)
+transform = Transform2D(1.29, 0, 0, 1, 0, 0)
+tint = Color(0.670588, 1, 0.858824, 1)
+
+[node name="Dangerzone" parent="." instance=ExtResource("4_2mg6t")]
+position = Vector2(3072, 1216)
+
+[node name="TileMap" parent="." instance=ExtResource("3_yfnmv")]
+modulate = Color(0.921569, 0.643137, 0.917647, 1)
+position = Vector2(7, -1)
+tile_map_data = PackedByteArray("AAAAAAUAAAACAAAAAAABAAUAAAACAAAAAAACAAUAAAACAAAAAAADAAUAAAACAAAAAAAEAAUAAAACAAAAAAAFAAUAAAACAAAAAAAGAAUAAAACAAAAAAAHAAUAAAACAAAAAAAIAAUAAAACAAAAAAAJAAUAAAACAAAAAAAKAAUAAAADAAAAAAAKAAYAAAAGAAEAAAAJAAYAAAAAAAAAAAAIAAYAAAAAAAAAAAAHAAYAAAAAAAAAAAAGAAYAAAAAAAAAAAAFAAYAAAAAAAEAAAAEAAYAAAAAAAAAAAADAAYAAAAAAAAAAAACAAYAAAAAAAIAAAABAAYAAAAAAAEAAAAAAAYAAAAAAAIAAAAAAAcAAAAAAAEAAAABAAcAAAAAAAIAAAACAAcAAAAAAAAAAAADAAcAAAAAAAAAAAAEAAcAAAAAAAAAAAAFAAcAAAAAAAAAAAAGAAcAAAAAAAIAAAAHAAcAAAAAAAAAAAAIAAcAAAAAAAAAAAAJAAcAAAAAAAAAAAAKAAcAAAAAAAAAAAAIAAgAAAAKAAEAAAAHAAgAAAAKAAEAAAAGAAgAAAAKAAEAAAAFAAgAAAAKAAEAAAAEAAgAAAAKAAEAAAABAAgAAAAAAAAAAAAAAAgAAAAKAAEAAAACAAQAAAAAAAAAAAACAAMAAAAAAAAAAAABAAIAAAAHAAIAAAADAAIAAAAIAAIAAAACAAIAAAACAAAAAAALAAcAAAAAAAAAAAAMAAcAAAAAAAAAAAANAAcAAAAAAAAAAAAOAAcAAAAAAAAAAAAOAAYAAAAFAAEAAAAOAAUAAAABAAAAAAAPAAUAAAACAAAAAAAQAAUAAAACAAAAAAARAAUAAAACAAAAAAAPAAYAAAAAAAIAAAAQAAYAAAAAAAAAAAARAAYAAAAAAAIAAAARAAcAAAAAAAAAAAAQAAcAAAAAAAIAAAAPAAcAAAAAAAAAAAAQAAgAAAAKAAEAAAARAAgAAAAKAAEAAAAFAAQAAAAJAAAAAAAKAAQAAAAJAAAAAAAOAAQAAAAJAAAAAAAIAAQAAAAKAAAAAAD//wgAAAAKAAEAAAD//wcAAAAKAAEAAAD//wYAAAAKAAEAAAD//wUAAAAKAAEAAAD//wAAAAAKAAEAAAD//wEAAAAKAAEAAAD//wMAAAAKAAEAAAD//wQAAAAKAAEAAAD/////AAAKAAEAAAD///7/AAAKAAEAAAD///3/AAAKAAEAAAAJAAgAAAAKAAEAAAAKAAgAAAAKAAEAAAALAAgAAAAKAAEAAAAMAAgAAAAKAAEAAAANAAgAAAAKAAEAAAAOAAgAAAAKAAEAAAAPAAgAAAAKAAEAAAALAAYAAAACAAAAAAAMAAYAAAACAAAAAAANAAYAAAACAAAAAAD///v/AAAKAAEAAAD///z/AAAKAAEAAAABAAEAAAALAAIAAAACAAgAAAAAAAAAAAADAAgAAAAAAAAAAAAdAAgAAAAKAAEAAAAdAAcAAAAKAAEAAAAeAAcAAAAKAAEAAAAeAAgAAAAKAAEAAAAdAAYAAAAKAAEAAAAeAAYAAAAKAAEAAABBAAgAAAAKAAEAAABCAAgAAAAKAAEAAABAAAgAAAAKAAEAAABDAAgAAAAKAAEAAABDAAcAAAAKAAEAAABDAAYAAAAKAAEAAABDAAQAAAAKAAEAAABDAAUAAAAKAAEAAABDAAMAAAAKAAEAAABDAAIAAAAKAAEAAABDAAAAAAAKAAEAAABDAP//AAAKAAEAAABDAAEAAAAKAAEAAABDAP7/AAAKAAEAAABDAPz/AAAKAAEAAABDAP3/AAAKAAEAAABDAPv/AAAKAAEAAABDAPn/AAAKAAEAAABDAPr/AAAKAAEAAABDAPj/AAAKAAEAAAAeAAUAAAADAAAAAAAdAAUAAAABAAAAAAAAAPr/AAAAAAEAAAAAAPv/AAAKAAEAAAAAAPz/AAAKAAEAAAAAAP3/AAAKAAEAAAABAP3/AAAKAAEAAAACAP3/AAAKAAEAAAADAP3/AAAKAAEAAABCAAAAAAAKAAEAAABBAAAAAAAKAAEAAABAAAAAAAAKAAEAAAAZAAcAAAAKAAEAAAAWAP//AAALAAIAAAACAPz/AAALAAIAAABAAAcAAAALAAIAAAAGAAAAAAAKAAEAAAAHAP//AAAKAAEAAAAIAAAAAAAKAAEAAAAHAAAAAAAKAAEAAAD//wIAAAAKAAEAAAAVAAcAAAAKAAEAAAAVAAgAAAAKAAEAAAAVAAYAAAAKAAEAAAAWAAgAAAAKAAEAAAAWAAcAAAAKAAEAAAAWAAYAAAAKAAEAAAAVAAUAAAABAAAAAAAWAAUAAAADAAAAAAAZAAgAAAAKAAEAAAAZAAYAAAAKAAEAAAAaAAYAAAAKAAEAAAAaAAcAAAAKAAEAAAAaAAgAAAAKAAEAAAAkAAgAAAAAAAIAAAAlAAYAAAABAAIAAAAlAAcAAAAAAAEAAAAlAAgAAAAAAAIAAAAmAAYAAAAAAAAAAAAmAAcAAAAAAAEAAAAmAAgAAAAAAAIAAAAnAAYAAAAAAAAAAAAnAAcAAAAAAAEAAAAnAAgAAAAAAAIAAAAkAAcAAAABAAIAAAAkAAYAAAABAAEAAAAlAAUAAAABAAEAAAAmAAUAAAAFAAIAAAAnAAUAAAAFAAIAAAAoAAYAAAAAAAAAAAAoAAcAAAAAAAEAAAAoAAgAAAAAAAIAAAAoAAUAAAAFAAIAAAAjAAgAAAAAAAAAAAAjAAcAAAABAAAAAAApAAYAAAAAAAAAAAApAAcAAAAAAAEAAAApAAgAAAAAAAIAAAAqAAYAAAAAAAAAAAAqAAcAAAAAAAEAAAAqAAgAAAAAAAIAAAArAAYAAAAAAAAAAAArAAcAAAAAAAEAAAArAAgAAAAAAAIAAAAsAAYAAAAAAAAAAAAsAAcAAAAAAAEAAAAsAAgAAAAAAAIAAAAtAAYAAAAAAAAAAAAtAAcAAAAAAAEAAAAtAAgAAAAAAAIAAAApAAUAAAAGAAIAAAAqAAUAAAAFAAIAAAArAAUAAAAFAAIAAAAtAAUAAAAGAAIAAAAsAAUAAAAFAAIAAAAoAAIAAAAKAAEAAAApAAIAAAAKAAEAAAAqAAIAAAAKAAEAAAAoAAEAAAAKAAEAAAAoAAAAAAAKAAEAAAAoAP//AAAKAAEAAAAoAP7/AAAKAAEAAAAoAP3/AAAKAAEAAAAqAP3/AAAKAAEAAAApAP3/AAAKAAEAAAApAP7/AAAKAAEAAAApAP//AAAKAAEAAAApAAEAAAAKAAEAAAApAAAAAAAKAAEAAAAoAPz/AAAKAAEAAAAoAPr/AAAKAAEAAAAoAPj/AAAKAAEAAAAoAPn/AAAKAAEAAAAoAPv/AAAKAAEAAAApAPj/AAAKAAEAAAApAPn/AAAKAAEAAAApAPr/AAAKAAEAAAApAPv/AAAKAAEAAAApAPz/AAAKAAEAAAAuAAIAAAAKAAEAAAAvAAIAAAAAAAIAAAAuAAEAAAAKAAEAAAAuAAAAAAAKAAEAAAAvAAEAAAAKAAEAAAAvAAAAAAAKAAEAAAAvAP//AAAKAAEAAAAvAP7/AAAAAAAAAAAuAP7/AAAKAAEAAAAuAP3/AAAKAAEAAAAuAPz/AAAKAAEAAAAuAP//AAAKAAEAAAAvAPz/AAAKAAEAAAAuAPv/AAAKAAEAAAAuAPr/AAAKAAEAAAAuAPn/AAAKAAEAAAAvAPj/AAAKAAEAAAAvAPn/AAAKAAEAAAAvAPr/AAAAAAAAAAAvAPv/AAAKAAEAAAAvAP3/AAAKAAEAAAAuAAUAAAAKAAEAAAAuAAYAAAAKAAEAAAAuAAcAAAAKAAEAAAAuAAgAAAAKAAEAAAAvAAUAAAAKAAEAAAAvAAYAAAAKAAEAAAAvAAcAAAAKAAEAAAAvAAgAAAAKAAEAAAAAAPn/AAAKAAEAAAAqAPj/AAAKAAEAAAAuAPj/AAAKAAEAAAAtAPr/AAAKAAEAAAAtAP//AAAKAAEAAAAQAPn/AAAKAAEAAAARAPn/AAAKAAEAAAASAPn/AAAKAAEAAAATAPn/AAAKAAEAAAARAPb/AAAKAAEAAAASAPb/AAAKAAEAAAAXAPn/AAAKAAEAAAAYAPn/AAAKAAEAAAAWAPn/AAAKAAEAAAAbAPn/AAAKAAEAAAAcAPn/AAAKAAEAAAAdAPn/AAAKAAEAAAAXAPb/AAAKAAEAAAAcAPb/AAAKAAEAAAAPAAIAAAAKAAEAAAAQAAIAAAAKAAEAAAAmAAIAAAAKAAEAAAAzAPr/AAAKAAEAAAA0APr/AAAKAAEAAAAdAAIAAAAKAAEAAAAeAAIAAAAKAAEAAAAyAAgAAAAKAAEAAAAyAAcAAAAKAAEAAAAzAAcAAAAKAAEAAAAzAAgAAAAKAAEAAAA2AAcAAAAKAAEAAAA2AAgAAAAKAAEAAAA3AAgAAAAKAAEAAAA3AAcAAAAKAAEAAAAyAAYAAAABAAAAAAAzAAYAAAADAAAAAAA3AAYAAAADAAAAAAA2AAYAAAABAAAAAAA1AAgAAAAJAAIAAAAwAAgAAAAJAAIAAAAxAAgAAAAJAAIAAAA2AAIAAAAJAAEAAAA3AAIAAAAJAAEAAAA4AAIAAAAJAAEAAAA4AAEAAAAJAAEAAAA4AAAAAAAJAAEAAAA5AAAAAAAJAAEAAAA5AP//AAAJAAEAAAA5AP7/AAAJAAEAAAA1APr/AAAKAAEAAAA2APr/AAAKAAEAAAA3APr/AAAKAAEAAAA1APn/AAAKAAEAAAA7APv/AAAKAAEAAAA7APz/AAAKAAEAAAA7AP3/AAAKAAEAAAA7AP7/AAAKAAEAAAA7AP//AAAKAAEAAAAzAAAAAAAKAAEAAAA0AAAAAAAKAAEAAAA1AAAAAAAKAAEAAAA2AAAAAAAKAAEAAAA6AAAAAAAKAAEAAAA7AAAAAAAKAAEAAAA6AAYAAAAKAAEAAAA7AAYAAAAKAAEAAAAyAAAAAAAKAAEAAABDAPf/AAAKAAEAAABDAPb/AAAKAAEAAABDAPX/AAAKAAEAAAA8AAYAAAAKAAEAAAA7AAMAAAAKAAEAAAA1AP//AAALAAIAAAArAAQAAAALAAIAAAAjAAYAAAALAAIAAAApAPf/AAALAAIAAAAtAPn/AAALAAIAAAAnAAQAAAALAAIAAAAgAAcAAAALAAIAAAA6AP//AAALAAIAAAA7APr/AAALAAIAAAA/AAUAAAAJAAEAAAA/AAQAAAAJAAEAAAA/AAMAAAAJAAEAAAA/AAIAAAAJAAEAAAA+AAIAAAAJAAEAAAA9AAIAAAAJAAEAAAA6AP3/AAAKAAEAAAA8AP3/AAAKAAEAAAA8AAAAAAAKAAEAAAAnAPj/AAAKAAEAAAAnAP7/AAAKAAEAAAAOAP//AAAKAAEAAAAOAP7/AAAKAAAAAAAnAPf/AAAKAAAAAAAHAP7/AAAKAAAAAAAAAPj/AAAKAAAAAAA1APj/AAAKAAAAAAA7AAIAAAAKAAAAAAA=")
+
+[node name="Coins" type="Node2D" parent="."]
+
+[node name="Coin" parent="Coins" instance=ExtResource("5_u7hr5")]
+modulate = Color(1, 1, 0, 1)
+position = Vector2(1030, -163)
+texture = ExtResource("6_kpi5m")
+tint = Color(1, 1, 0, 1)
+
+[node name="Coin3" parent="Coins" instance=ExtResource("5_u7hr5")]
+modulate = Color(1, 1, 0, 1)
+position = Vector2(1555, 672)
+texture = ExtResource("6_kpi5m")
+tint = Color(1, 1, 0, 1)
+
+[node name="Coin4" parent="Coins" instance=ExtResource("5_u7hr5")]
+modulate = Color(1, 1, 0, 1)
+position = Vector2(1102, -94)
+texture = ExtResource("6_kpi5m")
+tint = Color(1, 1, 0, 1)
+
+[node name="Coin5" parent="Coins" instance=ExtResource("5_u7hr5")]
+modulate = Color(1, 1, 0, 1)
+position = Vector2(2201, -956)
+texture = ExtResource("6_kpi5m")
+tint = Color(1, 1, 0, 1)
+
+[node name="Coin6" parent="Coins" instance=ExtResource("5_u7hr5")]
+modulate = Color(1, 1, 0, 1)
+position = Vector2(1648, 663)
+texture = ExtResource("6_kpi5m")
+tint = Color(1, 1, 0, 1)
+
+[node name="Coin7" parent="Coins" instance=ExtResource("5_u7hr5")]
+modulate = Color(1, 1, 0, 1)
+position = Vector2(7032, 744)
+texture = ExtResource("6_kpi5m")
+tint = Color(1, 1, 0, 1)
+
+[node name="Coin12" parent="Coins" instance=ExtResource("5_u7hr5")]
+modulate = Color(1, 1, 0, 1)
+position = Vector2(5821, -176)
+texture = ExtResource("6_kpi5m")
+tint = Color(1, 1, 0, 1)
+
+[node name="Coin13" parent="Coins" instance=ExtResource("5_u7hr5")]
+modulate = Color(1, 1, 0, 1)
+position = Vector2(6736, -43)
+texture = ExtResource("6_kpi5m")
+tint = Color(1, 1, 0, 1)
+
+[node name="Coin14" parent="Coins" instance=ExtResource("5_u7hr5")]
+modulate = Color(1, 1, 0, 1)
+position = Vector2(7743, -64)
+texture = ExtResource("6_kpi5m")
+tint = Color(1, 1, 0, 1)
+
+[node name="Coin15" parent="Coins" instance=ExtResource("5_u7hr5")]
+modulate = Color(1, 1, 0, 1)
+position = Vector2(7042, 690)
+texture = ExtResource("6_kpi5m")
+tint = Color(1, 1, 0, 1)
+
+[node name="Coin16" parent="Coins" instance=ExtResource("5_u7hr5")]
+modulate = Color(1, 1, 0, 1)
+position = Vector2(3910, 612)
+texture = ExtResource("6_kpi5m")
+tint = Color(1, 1, 0, 1)
+
+[node name="Coin17" parent="Coins" instance=ExtResource("5_u7hr5")]
+modulate = Color(1, 1, 0, 1)
+position = Vector2(3022, -969)
+texture = ExtResource("6_kpi5m")
+tint = Color(1, 1, 0, 1)
+
+[node name="Coin20" parent="Coins" instance=ExtResource("5_u7hr5")]
+modulate = Color(1, 1, 0, 1)
+position = Vector2(345, -447)
+texture = ExtResource("6_kpi5m")
+tint = Color(1, 1, 0, 1)
+
+[node name="Coin18" parent="Coins" instance=ExtResource("5_u7hr5")]
+modulate = Color(1, 1, 0, 1)
+position = Vector2(3713, -933)
+texture = ExtResource("6_kpi5m")
+tint = Color(1, 1, 0, 1)
+
+[node name="Coin21" parent="Coins" instance=ExtResource("5_u7hr5")]
+modulate = Color(1, 1, 0, 1)
+position = Vector2(5463, 214)
+texture = ExtResource("6_kpi5m")
+tint = Color(1, 1, 0, 1)
+
+[node name="Coin19" parent="Coins" instance=ExtResource("5_u7hr5")]
+modulate = Color(1, 1, 0, 1)
+position = Vector2(3798, 604)
+texture = ExtResource("6_kpi5m")
+tint = Color(1, 1, 0, 1)
+
+[node name="Coin9" parent="Coins" instance=ExtResource("5_u7hr5")]
+modulate = Color(1, 1, 0, 1)
+position = Vector2(391, 211)
+texture = ExtResource("6_kpi5m")
+tint = Color(1, 1, 0, 1)
+
+[node name="Coin10" parent="Coins" instance=ExtResource("5_u7hr5")]
+modulate = Color(1, 1, 0, 1)
+position = Vector2(241, 198)
+texture = ExtResource("6_kpi5m")
+tint = Color(1, 1, 0, 1)
+
+[node name="Coin11" parent="Coins" instance=ExtResource("5_u7hr5")]
+modulate = Color(1, 1, 0, 1)
+position = Vector2(3333, 661)
+texture = ExtResource("6_kpi5m")
+tint = Color(1, 1, 0, 1)
+
+[node name="Coin22" parent="Coins" instance=ExtResource("7_82xsv")]
+modulate = Color(0.494118, 1, 0.0117647, 1)
+position = Vector2(1601, 624)
+
+[node name="Coin2" parent="Coins" instance=ExtResource("7_82xsv")]
+modulate = Color(0.494118, 1, 0.0117647, 1)
+position = Vector2(2056, 193)
+scale = Vector2(1.15, 1.065)
+
+[node name="Coin23" parent="Coins" instance=ExtResource("7_82xsv")]
+modulate = Color(0.494118, 1, 0.0117647, 1)
+position = Vector2(3324, 709)
+
+[node name="Coin8" parent="Coins" instance=ExtResource("7_82xsv")]
+modulate = Color(0.494118, 1, 0.568627, 1)
+position = Vector2(3851, 196)
+
+[node name="Coin24" parent="Coins" instance=ExtResource("7_82xsv")]
+modulate = Color(0.494118, 1, 0.0117647, 1)
+position = Vector2(4777, 672)
+
+[node name="Coin25" parent="Coins" instance=ExtResource("7_82xsv")]
+modulate = Color(0.494118, 1, 0.0117647, 1)
+position = Vector2(8381, 917)
+scale = Vector2(1.745, 1.745)
+
+[node name="Coin26" parent="Coins" instance=ExtResource("7_82xsv")]
+modulate = Color(0.494118, 1, 0.0117647, 1)
+position = Vector2(8308, -67)
+scale = Vector2(1.23, 1.23)
+
+[node name="Coin27" parent="Coins" instance=ExtResource("7_82xsv")]
+modulate = Color(0.494118, 1, 0.0117647, 1)
+position = Vector2(3118, -970)
+
+[node name="Coin28" parent="Coins" instance=ExtResource("7_82xsv")]
+modulate = Color(0.494118, 1, 0.0117647, 1)
+position = Vector2(4695, 744)
+
+[node name="Coin29" parent="Coins" instance=ExtResource("7_82xsv")]
+modulate = Color(0.494118, 1, 0.0117647, 1)
+position = Vector2(5449, 147)
+
+[node name="Coin30" parent="Coins" instance=ExtResource("7_82xsv")]
+modulate = Color(0.494118, 1, 0.0117647, 1)
+position = Vector2(5227, -1065)
+scale = Vector2(1.625, 1.625)
+
+[node name="Coin31" parent="Coins" instance=ExtResource("7_82xsv")]
+modulate = Color(0.494118, 1, 0.0117647, 1)
+position = Vector2(8432, 976)
+
+[node name="Platforms" type="Node2D" parent="."]
+position = Vector2(1920, -64)
+
+[node name="Platform" parent="Platforms" instance=ExtResource("4_gd51l")]
+position = Vector2(-30, -501)
+width = 2
+
+[node name="Platform4" parent="Platforms" instance=ExtResource("4_gd51l")]
+position = Vector2(4388, -890)
+width = 2
+one_way = true
+fall_time = 2.0
+
+[node name="Platform5" parent="Platforms" instance=ExtResource("4_gd51l")]
+position = Vector2(714, 220)
+width = 2
+one_way = true
+fall_time = 2.0
+
+[node name="Platform6" parent="Platforms" instance=ExtResource("4_gd51l")]
+position = Vector2(1096, -406)
+width = 2
+one_way = true
+fall_time = 2.0
+
+[node name="Platform7" parent="Platforms" instance=ExtResource("4_gd51l")]
+position = Vector2(1236, 224)
+width = 2
+one_way = true
+fall_time = 2.0
+
+[node name="Platform8" parent="Platforms" instance=ExtResource("4_gd51l")]
+position = Vector2(5303, 1)
+width = 2
+one_way = true
+fall_time = 2.0
+
+[node name="Platform9" parent="Platforms" instance=ExtResource("4_gd51l")]
+position = Vector2(4602, 449)
+width = 2
+one_way = true
+fall_time = 2.0
+
+[node name="Platform2" parent="Platforms" instance=ExtResource("4_gd51l")]
+position = Vector2(975, 147)
+width = 2
+
+[node name="Platform3" parent="Platforms" instance=ExtResource("4_gd51l")]
+position = Vector2(5349, -538)
+width = 2
+
+[node name="Player" parent="." groups=["player"] instance=ExtResource("2_7yl00")]
+position = Vector2(512, 576)
+collision_layer = 1
+collision_mask = 7
+sprite_frames = ExtResource("9_qmofe")
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position = Vector2(0, 15)
+limit_left = 0
+limit_bottom = 1080
+position_smoothing_enabled = true
+
+[node name="HUD" parent="." instance=ExtResource("6_mp7wy")]
+
+[node name="Enemy2" parent="." instance=ExtResource("9_l6smt")]
+position = Vector2(3647, -917)
+
+[node name="Flag" parent="." instance=ExtResource("12_dkbog")]
+position = Vector2(8576, -123)
+
+[node name="MultiplayerCamera" type="Camera2D" parent="."]
+position = Vector2(0, 15)
+enabled = false
+limit_left = 0
+limit_bottom = 1080
+position_smoothing_enabled = true
+script = ExtResource("13_0d2mj")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("14_w48qg")
+volume_db = -20.292
+autoplay = true
+
+[node name="platform46" parent="." instance=ExtResource("15_vivmo")]
+position = Vector2(493, -531)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="platform46"]
+libraries = {
+&"": SubResource("AnimationLibrary_yaehf")
+}
+autoplay = "LeftRight"
+
+[node name="platform47" parent="." instance=ExtResource("16_yaehf")]
+position = Vector2(4532, -902)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="platform47"]
+libraries = {
+&"": SubResource("AnimationLibrary_getpj")
+}
+autoplay = "RESET"
+
+[node name="platform48" parent="." instance=ExtResource("17_074og")]
+position = Vector2(8023, 874)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="platform48"]
+libraries = {
+&"": SubResource("AnimationLibrary_1u8w0")
+}
+autoplay = "RESET"
+
+[node name="Enemy4" parent="." instance=ExtResource("9_l6smt")]
+position = Vector2(6543, 750)
+
+[node name="Enemy5" parent="." instance=ExtResource("9_l6smt")]
+position = Vector2(6584, -50)
+
+[node name="Enemy6" parent="." instance=ExtResource("9_l6smt")]
+position = Vector2(5461, -414)
+
+[node name="Enemy7" parent="." instance=ExtResource("9_l6smt")]
+position = Vector2(6042, -1061)
+
+[node name="Enemy8" parent="." instance=ExtResource("9_l6smt")]
+position = Vector2(5409, 615)
+
+[node name="Enemy9" parent="." instance=ExtResource("9_l6smt")]
+position = Vector2(7619, 733)
+
+[node name="Enemy10" parent="." instance=ExtResource("9_l6smt")]
+position = Vector2(1849, -678)
+
+[node name="Enemy11" parent="." instance=ExtResource("9_l6smt")]
+position = Vector2(204, -413)
+
+[node name="Enemy12" parent="." instance=ExtResource("9_l6smt")]
+position = Vector2(2325, -916)
+
+[node name="enemyUP" parent="." instance=ExtResource("18_074og")]
+position = Vector2(3312, 976)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="enemyUP"]
+libraries = {
+&"": SubResource("AnimationLibrary_ryguw")
+}
+autoplay = "EneUP"
+
+[node name="enemyup" parent="." instance=ExtResource("18_074og")]
+position = Vector2(4014, 194)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="enemyup"]
+libraries = {
+&"": SubResource("AnimationLibrary_lswn8")
+}
+autoplay = "EneDown"
+
+[node name="Enemy13" parent="." instance=ExtResource("9_l6smt")]
+position = Vector2(7276, -661)
+
+[node name="enemyup2" parent="." instance=ExtResource("18_074og")]
+position = Vector2(2509, 461)
+script = ExtResource("19_cegan")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="enemyup2"]
+libraries = {
+&"": SubResource("AnimationLibrary_kq58d")
+}
+autoplay = "RESET"
+
+[node name="enemyup3" parent="." instance=ExtResource("18_074og")]
+position = Vector2(3063, 1028)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="enemyup3"]
+libraries = {
+&"": SubResource("AnimationLibrary_xuqvo")
+}
+autoplay = "RESET"
